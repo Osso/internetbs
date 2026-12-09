@@ -83,7 +83,7 @@ pub(crate) fn filter_pricelist(
     }
 
     let mut prices: Vec<TldPrice> = tld_map.into_values().collect();
-    prices.sort_by(|a, b| a.tld.to_lowercase().cmp(&b.tld.to_lowercase()));
+    prices.sort_by_key(|a| a.tld.to_lowercase());
     prices
 }
 
